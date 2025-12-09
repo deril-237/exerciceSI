@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-10">
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md text-center">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Résultat de la vérification</h1>
+
+    {% if proof == True %}
+      <p class="text-lg text-green-600 mb-4">
+        ✅ Votre animal est un <strong>{{ goal['label'] }}</strong>.
+      </p>
+    {% else %}
+      <p class="text-lg text-red-600 mb-4">
+        ❌ Votre animal n'est pas un <strong>{{ goal['label'] }}</strong>.
+      </p>
+    {% endif %}
+
+    <div class="mt-6">
+      <a href="{{ url_for('index') }}" 
+         class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+        Effectuer une nouvelle vérification
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
